@@ -21,11 +21,11 @@
 **Dấu vết có thể nói sai:** (1) `video_segments_flushed` ghi "đã phát", không ghi "đã xem"; (2) câu tự điền khi bôi đen slide nằm chung cột với câu người học tự viết; (3) file 06 trộn lời của Snoop với lời bạn học AI, và một lời bị đếm lại mỗi lần xem lại đoạn đó; (4) `video_ended` có thể do tua tới cuối.
 
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp):
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp)
 
 ![Câu hỏi gửi Snoop và câu Snoop trả lời](./img/snoop.png)
 
-Câu trả lời đó có giúp bạn hiểu không, vì sao: 
+Câu trả lời đó có giúp bạn hiểu không, vì sao: Câu trả lời có giúp tôi hiểu, tuy nhiên Agent đang trả lời thừa ngữ cảnh.
 
 ## Core Action Card (Bước 2)
 
