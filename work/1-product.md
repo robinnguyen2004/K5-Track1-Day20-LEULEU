@@ -29,14 +29,14 @@ Câu trả lời đó có giúp bạn hiểu không, vì sao: Câu trả lời c
 
 ## Core Action Card (Bước 2)
 
-**Core job của người học:**
+**Core job của người học:** Trước buổi học chính thức trên lớp, người học cần **hiểu trước các khái niệm cốt lõi của bài và tự phát hiện, gỡ được chỗ mình còn vướng** để khi vào lớp có thể theo kịp phần thảo luận và thực hành ngay (có hay không có Preclass).
 
 | | Core action (ai · làm gì · với cái gì · thế nào là xong) | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| Cả Preclass | | | |
-| Xem video | | | |
-| Trợ giảng AI | | | |
-| Sổ hiểu bài | | | |
+| Cả Preclass | **Người học** tự chuẩn bị bài trước buổi lớp bằng cách **xem trọn nội dung giảng cốt lõi, giải đáp chỗ chưa hiểu (nếu vướng) và tự chốt được ý chính**; **xong** khi người học nắm vững trọng tâm bài học trước giờ vào lớp. | Tín hiệu tiệm cận gần nhất trong data: xem hết thực sự ít nhất 1 video cốt lõi của bài (vượt ngưỡng thời lượng thực, không tính tua nhảy/treo tab) **hoặc** viết và được Snoop nhận xét ý chính trong Sổ hiểu bài (`07_notebook_entries.csv`) trước buổi học. *(Giới hạn: data chưa có bài kiểm tra hiểu bài cuối chặng).* | "Đăng nhập" (`logged_in`) hay "mở màn hình lớp học" (`view_opened = classroom`) mới chỉ là bước vào cửa; người học có thể mở app rồi thoát ngay mà chưa tiếp thu kiến thức nào. |
+| Xem video | **Người học** xem **xuyên suốt nội dung của một video bài giảng** (dừng hoặc xem lại đoạn khó khi cần); **xong** khi phần lớn nội dung thực của video được xem hết chứ không phải mở chạy nền hay tua thẳng tới cuối. | Tổng thời lượng các đoạn đã phát trong `cac_doan_da_xem` (file `04_video_events.csv`, sau khi gộp đoạn trùng) đạt ngưỡng hoàn thành video (ví dụ `>= 80%` `do_dai_giay` ở `03_videos.csv`), loại trừ trường hợp tua nhảy thẳng tới `video_ended`. | Bấm mở video (`video_opened`: `10.082` lượt) mới là bắt đầu phát; thực tế `ly_do_ghi = hidden` chiếm `18.197 / 29.373` lần gửi đoạn phát khi người học chuyển tab/thu nhỏ. |
+| Trợ giảng AI | **Người học** hỏi hoặc đối thoại với Snoop / bạn học AI **về một điểm đang vướng trong bài cho tới khi gỡ được khúc mắc**; **xong** khi người học hiểu ra vấn đề để tiếp tục học (hoặc tự diễn đạt/nêu được ý tiếp nối). | **Data không có sự kiện xác nhận trực tiếp "đã hiểu".** Tín hiệu tiệm cận gần nhất: lượt hỏi học tập thực sự (tự viết, tách khỏi `bam_nut`/`coc_loc`/`ngoai_bai`) mà **không bị kẹt hỏi lặp lại cùng câu** (`lan_hoi_thu_ve_cung_cau`), hoặc đạt mức **đào sâu / nêu ý riêng** (`hoi_sau`, `neu_y_rieng` gắn ở Chặng 3). | "Gửi tin nhắn cho AI" và "AI trả lời" (`05_tutor_chat.csv`) mới là **output** của hệ thống; gửi nhiều tin có khi lại là dấu hiệu AI trả lời chưa trúng ý khiến người học phải hỏi lặp lại. |
+| Sổ hiểu bài | **Người học** **tự viết lại ý chính bằng lời của mình** trong Sổ hiểu bài, nhận phản hồi từ Snoop và **nghe lại/chỉnh sửa chỗ thiếu cho tới khi diễn đạt đúng ý**; **xong** khi ý chính đã được củng cố đúng, đủ theo nhận xét hoặc trả lời đạt lúc ôn tập. | Có bản ghi viết ý (`hoc_vien_viet` trong `07_notebook_entries.csv`) kèm `so_hieu_bai_reviewed` trong `08_notebook_events.csv` (đặc biệt vòng lặp sửa lại: `so_lan_nho_nhan_xet >= 2` ở `38 / 104` dòng, `so_hieu_bai_nghe_lai` `59` lượt, hoặc `tra_loi_khi_on_tap`). | Chỉ bấm mở tab Sổ hiểu bài (`so_hieu_bai_opened`: `499` lượt trên `116` người) chỉ là tò mò xem giao diện; thực tế chỉ `28` người viết ra ý của mình để kiểm chứng mức hiểu bài. |
 
 ## Kết luận nhịp (Bước 3)
 
