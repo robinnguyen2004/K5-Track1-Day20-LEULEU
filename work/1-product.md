@@ -40,6 +40,14 @@ Câu trả lời đó có giúp bạn hiểu không, vì sao: Câu trả lời c
 
 ## Kết luận nhịp (Bước 3)
 
-> Với người học Preclass, core action … thường xảy ra …, vì …. Vì vậy nhịp đo hợp là …, không phải ….
+> Với người học Preclass, core action (xem thực sự video cốt lõi và tự chốt ý chính của **một ngày học**) thường xảy ra **theo từng buổi học trong lịch khoá, dồn vào khoảng 1–2 ngày quanh buổi học đó, cộng thêm một đợt "học bù" trước mốc cuối chặng**, vì Preclass là việc chuẩn bị cho buổi lớp: người học chỉ cần nó khi sắp có buổi, chứ không có nhu cầu tự nhiên mở app mỗi ngày. Vì vậy nhịp đo hợp là **theo buổi học (ngày học `ngay_hoc`): người học có hoàn thành core action của ngày học N trước/quanh buổi N không**, gộp lên **theo tuần** khi cần xem xu hướng; **không phải DAU** (hay số lần đăng nhập mỗi ngày).
 
-**Quan sát từ `02_app_sessions.csv`:**
+**Quan sát từ `02_app_sessions.csv` và `04_video_events.csv`:**
+
+- **Lượng người dùng đi theo đợt, không đều theo ngày.** Từ 25/09 tới 04/11 mỗi ngày chỉ có 1–10 người vào app (trừ đợt 13–15/10 lên 25–52 người, trùng lúc nội dung ngày học 4, 26, 27 được xem). Từ 09/11 bùng lên 177 người/ngày (09/11), 181 (10/11), rồi giảm dần 30–50 người/ngày, có các đỉnh phụ 116 (16/11) và 115 (27/11). Nếu đo DAU, đường biểu đồ sẽ "rơi" sau 10/11 dù người học vẫn đang học đúng lịch.
+- **Nội dung từng ngày học được xem theo đúng thứ tự lịch.** Ngày xem nhiều nhất (trung vị) của video từng `ngay_hoc` tăng dần: ngày 1–5 khoảng 10–12/11, ngày 8 → 16/11, ngày 9 → 17/11, ngày 10 → 19/11, ngày 11 → 20/11, ngày 12–13 → 24/11, ngày 14–15 → 27/11. Tức là mỗi ngày học có một "cửa sổ" riêng, khớp với nhịp buổi học chứ không phải nhịp ngày.
+- **Có đuôi học bù trước mốc cuối.** Phân vị 90% thời điểm xem của hầu hết các ngày học (1, 2, 3, 7, 8, 9, 11, 14) đều rơi vào 26–28/11, trùng đỉnh 115 người ngày 27/11. Một ngày học vì vậy được xem hai lần: quanh buổi học và lúc ôn/bù trước mốc.
+- **Mỗi lần quay lại thường gộp nhiều ngày học.** 54% (người, ngày) có mở video của từ 2 ngày học trở lên; trung vị một người chỉ có 2 ngày hoạt động, khoảng cách trung vị giữa hai lần quay lại là 2 ngày; 214/611 người (35%) chỉ vào đúng 1 ngày. Mỗi tuần, trung vị một người chỉ có 1 ngày xem video.
+- **Giờ vào app có hai cụm:** 9h sáng (365 lần `logged_in`, cao nhất) và 14h (185), thêm một cụm tối muộn 22–23h. Thứ Hai đông nhất (414), cuối tuần ít nhất (130–179), tức là đi theo lịch học trong tuần.
+
+**Có khớp với điều tôi đoán không?** Khớp một phần. Tôi đoán nhịp đi theo buổi học, và data đúng là như vậy: nội dung ngày N được xem dồn quanh một mốc ngày tăng dần. Điều tôi không đoán trước là **đợt học bù cuối chặng** (26–28/11) và việc **một lần vào app gộp nhiều ngày học**. Vì vậy đo "hoàn thành ngày học N" nên có hai cửa sổ: *đúng hạn* (trước/quanh buổi N) và *bù* (trước mốc cuối chặng), không nên chỉ đếm "có vào app hôm đó không". *(Giới hạn: data không có lịch buổi lớp thật, nên mốc buổi học N đang được suy từ ngày xem nhiều nhất của nội dung ngày N; `02` chỉ ghi từ 25/09.)*
