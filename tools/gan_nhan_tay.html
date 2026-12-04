@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chặng 3 · Gắn tay 30 tin (bộ nhãn A)</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --mute:#6b6b66; --line:#e2e1dc; --acc:#2f5d8a; --bad:#b3452f; --ok:#3d7a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 24px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0 12px 0 0; }
+  .tabs button { border:1px solid var(--line); background:var(--card); padding:6px 14px; cursor:pointer; border-radius:6px; font:inherit; }
+  .tabs button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  main { display:grid; grid-template-columns: 1fr 360px; gap:20px; padding:20px 24px; max-width:1300px; margin:auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .ctx { font-size:13.5px; color:var(--mute); margin:0 0 10px; white-space:pre-wrap; }
+  .ctx b { color:var(--ink); font-weight:600; }
+  .msg { font-size:17px; padding:12px 14px; background:#f1f4f8; border-left:4px solid var(--acc); border-radius:4px; white-space:pre-wrap; margin:6px 0 16px; }
+  .labels { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .labels button { text-align:left; padding:8px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; font:inherit; }
+  .labels button small { display:block; color:var(--mute); font-size:12px; }
+  .labels button.on { border-color:var(--acc); background:#e6eef6; box-shadow: inset 0 0 0 1px var(--acc); }
+  .nav { display:flex; gap:8px; align-items:center; margin-top:16px; flex-wrap:wrap; }
+  .nav button, .btn { padding:7px 14px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; font:inherit; }
+  .btn.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .dots { display:flex; flex-wrap:wrap; gap:4px; margin-top:12px; }
+  .dots span { width:22px; height:22px; font-size:11px; display:grid; place-items:center; border-radius:4px; background:#eee; cursor:pointer; }
+  .dots span.done { background:#cfe1cf; } .dots span.cur { outline:2px solid var(--acc); }
+  .rules { font-size:13px; max-height:calc(100vh - 140px); overflow:auto; position:sticky; top:16px; }
+  .rules h3 { font-size:14px; margin:12px 0 4px; } .rules ol { padding-left:18px; margin:4px 0; } .rules li { margin-bottom:4px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  tr.diff td { background:#fbefec; }
+  select, input[type=text] { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:4px; width:100%; }
+  .big { font-size:28px; font-weight:700; }
+  .hint { color:var(--mute); font-size:13px; }
+  .hidden { display:none; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:3px; padding:0 4px; font-size:12px; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chặng 3 · Bước 2 · Gắn tay 30 tin</h1>
+  <div class="tabs">
+    <button data-tab="label" class="on">1 · Gắn nhãn</button>
+    <button data-tab="compare">2 · So khớp &amp; chốt</button>
+  </div>
+  <span class="hint" id="status">Chưa nạp phiếu.</span>
+</header>
+
+<!-- TAB 1 -->
+<section id="tab-label">
+  <main>
+    <div>
+      <div class="card" id="setup">
+        <p><b>Mỗi người làm riêng, không nhìn bài người kia, không dùng AI.</b> Nhãn được lưu tạm trong trình duyệt này (theo từng người). Làm xong thì bấm <i>Xuất file của tôi</i>, gửi file cho bạn cùng nhóm.</p>
+        <p>1. Chọn phiếu <code>data/hand_label_sheet.csv</code>: <input type="file" id="sheetFile" accept=".csv"></p>
+        <p>2. Tôi là:
+          <label><input type="radio" name="who" value="1" checked> Người 1</label>
+          <label><input type="radio" name="who" value="2"> Người 2</label>
+        </p>
+      </div>
+      <div class="card hidden" id="labeler">
+        <div class="hint" id="pos"></div>
+        <p class="ctx" id="ctx"></p>
+        <div class="msg" id="msg"></div>
+        <div class="labels" id="labelBtns"></div>
+        <div class="nav">
+          <button id="prev">← Trước</button>
+          <button id="next">Tiếp →</button>
+          <span class="hint">Phím tắt: <kbd>1</kbd>–<kbd>7</kbd> chọn nhãn, <kbd>←</kbd> <kbd>→</kbd> chuyển tin</span>
+          <span style="flex:1"></span>
+          <button class="btn primary" id="exportMine">Xuất file của tôi</button>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+    <aside class="card rules" id="rules"></aside>
+  </main>
+</section>
+
+<!-- TAB 2 -->
+<section id="tab-compare" class="hidden">
+  <main style="grid-template-columns:1fr">
+    <div class="card">
+      <p>Nạp file của <b>Người 1</b>: <input type="file" id="f1" accept=".csv"> &nbsp; File của <b>Người 2</b>: <input type="file" id="f2" accept=".csv"></p>
+      <p class="hint">Nạp hai file mà mỗi người đã xuất ở tab 1. Hai bạn bàn từng dòng lệch (tô đỏ), chọn nhãn chốt và ghi lý do. Dòng khớp được tự lấy làm nhãn chốt.</p>
+      <div id="agree" class="hidden">
+        <p><span class="big" id="agreeNum"></span> <span id="agreePct"></span> · khớp người với người (trước khi chốt)</p>
+        <table id="cmpTable"></table>
+        <h3>Lệch theo nhãn (hàng: Người 1 · cột: Người 2)</h3>
+        <table id="confTable"></table>
+        <div class="nav">
+          <button class="btn primary" id="exportHand">Xuất hand-labels.csv</button>
+          <span class="hint">File chỉ có <code>stt, ma_tin</code>, ba cột nhãn và <code>ghi_chu</code>, không có chữ của học viên. Lưu đè vào <code>work/3-labeling/hand-labels.csv</code>.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<script>
+const LABELS = [
+  ["coc_loc","0 · không nội dung"],
+  ["ngoai_bai","0 · ngoài bài / thử phá"],
+  ["bam_nut","1 · app tự điền"],
+  ["dap_ngan","1 · đáp ngắn theo khuôn"],
+  ["tu_hoi","2 · tự gõ câu hỏi"],
+  ["hoi_sau","3 · hỏi tiếp cùng ý"],
+  ["neu_y_rieng","4 · ý riêng có lý do"],
+];
+const RULES = `
+<h3>Bộ nhãn A</h3>
+<ol style="list-style:none;padding-left:0">
+<li><b>coc_loc</b>: chào hỏi, một hai chữ, câu không rõ ý ("hi", "ok", "alo").</li>
+<li><b>ngoai_bai</b>: ngoài khoá học, chuyện riêng, cố khiến AI làm điều ngoài vai (đòi xem lời dặn hệ thống…).</li>
+<li><b>bam_nut</b>: câu app tự điền khi bấm nút (bôi đen slide để hỏi, "Vì sao mình chọn sai câu này?").</li>
+<li><b>dap_ngan</b>: trả lời lời AI vừa nói, ngắn, theo khuôn, không thêm lý do hay ý riêng.</li>
+<li><b>tu_hoi</b>: tự gõ một câu hỏi về bài hoặc về khoá học.</li>
+<li><b>hoi_sau</b>: nối tiếp lượt trước để hiểu sâu hơn: vì sao, ví dụ khác, so sánh, "vẫn chưa hiểu", chỉ ra AI trả lời chưa đúng ý.</li>
+<li><b>neu_y_rieng</b>: nêu ý của mình có lý do, ví dụ, so sánh hoặc phản biện.</li>
+</ol>
+<h3>Luật phân xử</h3>
+<ol>
+<li>Câu do nút sinh ra luôn là <b>bam_nut</b>, kể cả khi nội dung hay.</li>
+<li>Một tin một nhãn. Vừa hỏi vừa nêu ý → <b>neu_y_rieng</b> chỉ khi có lý do/ví dụ thật.</li>
+<li><b>hoi_sau</b> phải nối với lượt trước (từ nối "vậy", "thế", "còn", "tức là", hoặc nhắc lại ý câu trả lời ngay trước) và hỏi tiếp cùng ý. Sang ý khác, dù cùng video, là <b>tu_hoi</b>. Hỏi lại gần y câu cũ cũng là <b>tu_hoi</b>.</li>
+<li>Tin reply không tự động là neu_y_rieng hay dap_ngan: lạc chuyện → ngoai_bai; xin giải thích lại → hoi_sau.</li>
+<li>Độ dài không quyết định nhãn ("rag là gì" là tu_hoi).</li>
+<li>coc_loc = không có nội dung. ngoai_bai = có nội dung nhưng không để học (chuyện riêng, phiếm với bạn học AI, bảo AI im, xúc phạm, thử phá, dò hệ thống).</li>
+<li>Chỉ gửi đáp án ("B", "chọn C") khi đang làm câu hỏi → <b>dap_ngan</b>.</li>
+<li>Chỉ nêu đáp án/nhắc định nghĩa trong bài → dap_ngan. Có "vì…", ví dụ của mình, so sánh, phản biện → neu_y_rieng.</li>
+<li>Câu hỏi để học, kể cả về lớp học hay kiến thức ngoài bài, là <b>tu_hoi</b>.</li>
+<li>Chép nguyên câu gợi ý trên slide hoặc lời bạn học AI mà không thêm gì → <b>bam_nut</b>, ghi chú "nghi chép".</li>
+<li>Tin question mà thực chất là trả lời lời AI vừa hỏi: gắn theo nội dung (luật 8).</li>
+</ol>`;
+
+// ---- CSV ----
+function parseCSV(text) {
+  text = text.replace(/^﻿/, "");
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ""; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i+1] === '\n') i++;
+      row.push(f); f = ""; if (row.length > 1 || row[0] !== "") rows.push(row); row = [];
+    } else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift();
+  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+const esc = v => /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+function toCSV(cols, rows) { return "﻿" + [cols.join(","), ...rows.map(r => cols.map(c => esc(String(r[c] ?? ""))).join(","))].join("\r\n") + "\r\n"; }
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+const readFile = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsText(f, "utf-8"); });
+const h = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+// ---- Tabs ----
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("tab-label").classList.toggle("hidden", b.dataset.tab !== "label");
+  document.getElementById("tab-compare").classList.toggle("hidden", b.dataset.tab !== "compare");
+});
+document.getElementById("rules").innerHTML = RULES;
+
+// ---- Tab 1: labeling ----
+let sheet = [], cur = 0;
+const who = () => document.querySelector("input[name=who]:checked").value;
+const key = () => "chang3_hand_nguoi_" + who();
+const mem = {};  // dự phòng khi trình duyệt chặn localStorage (nhãn mất nếu đóng tab)
+const store = (() => { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); return localStorage; } catch { return null; } })();
+const load = () => JSON.parse((store ? store.getItem(key()) : mem[key()]) || "{}");
+const save = m => { const s = JSON.stringify(m); store ? store.setItem(key(), s) : (mem[key()] = s); };
+if (!store) addEventListener("load", () => document.getElementById("setup").insertAdjacentHTML("beforeend",
+  `<p style="color:var(--bad)">Trình duyệt này không cho lưu tạm: đừng đóng tab trước khi bấm <i>Xuất file của tôi</i>.</p>`));
+
+document.getElementById("sheetFile").onchange = async e => {
+  sheet = parseCSV(await readFile(e.target.files[0]));
+  cur = 0; document.getElementById("labeler").classList.remove("hidden"); render();
+};
+document.querySelectorAll("input[name=who]").forEach(r => r.onchange = () => sheet.length && render());
+
+const btnBox = document.getElementById("labelBtns");
+LABELS.forEach(([k, d], i) => {
+  const b = document.createElement("button"); b.dataset.k = k;
+  b.innerHTML = `<b>${i+1}. ${k}</b><small>${d}</small>`;
+  b.onclick = () => pick(k); btnBox.appendChild(b);
+});
+function pick(k) {
+  const m = load(), id = sheet[cur].ma_tin;
+  m[id] = m[id] === k ? undefined : k; save(m); render();
+  if (m[id] && cur < sheet.length - 1) setTimeout(() => { cur++; render(); }, 180);
+}
+function render() {
+  const r = sheet[cur], m = load();
+  const done = sheet.filter(x => m[x.ma_tin]).length;
+  document.getElementById("status").textContent = `Người ${who()} · đã gắn ${done}/${sheet.length}`;
+  document.getElementById("pos").textContent = `Tin ${cur+1}/${sheet.length} · ${r.ma_tin} · kieu = ${r.kieu}${r.agent_duoc_goi ? " · gọi " + r.agent_duoc_goi : ""}`;
+  let ctx = "";
+  if (r.loi_ai_dang_duoc_tra_loi) ctx += `<b>Lời AI đang được trả lời:</b> ${h(r.loi_ai_dang_duoc_tra_loi)}\n`;
+  if (r.tin_truoc_cua_nguoi_hoc_trong_hoi_thoai) ctx += `<b>Tin trước của người học:</b> ${h(r.tin_truoc_cua_nguoi_hoc_trong_hoi_thoai)}`;
+  document.getElementById("ctx").innerHTML = ctx || "<i>(không có ngữ cảnh trước)</i>";
+  document.getElementById("msg").textContent = r.cau_hoc_vien_viet;
+  btnBox.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === m[r.ma_tin]));
+  const dots = document.getElementById("dots"); dots.innerHTML = "";
+  sheet.forEach((x, i) => {
+    const s = document.createElement("span"); s.textContent = i + 1;
+    s.className = (m[x.ma_tin] ? "done " : "") + (i === cur ? "cur" : "");
+    s.onclick = () => { cur = i; render(); }; dots.appendChild(s);
+  });
+}
+document.getElementById("prev").onclick = () => { if (cur > 0) { cur--; render(); } };
+document.getElementById("next").onclick = () => { if (cur < sheet.length - 1) { cur++; render(); } };
+document.addEventListener("keydown", e => {
+  if (!sheet.length || document.getElementById("tab-label").classList.contains("hidden")) return;
+  if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+  if (e.key >= "1" && e.key <= "7") pick(LABELS[+e.key - 1][0]);
+  else if (e.key === "ArrowRight") document.getElementById("next").click();
+  else if (e.key === "ArrowLeft") document.getElementById("prev").click();
+});
+document.getElementById("exportMine").onclick = () => {
+  const m = load(), miss = sheet.filter(x => !m[x.ma_tin]).length;
+  if (miss && !confirm(`Còn ${miss} tin chưa gắn. Vẫn xuất?`)) return;
+  download(`nhan_nguoi_${who()}.csv`, toCSV(["stt","ma_tin","nhan"], sheet.map(x => ({ stt:x.stt, ma_tin:x.ma_tin, nhan:m[x.ma_tin] || "" }))));
+};
+
+// ---- Tab 2: compare ----
+let p1 = null, p2 = null, final = {};
+document.getElementById("f1").onchange = async e => { p1 = parseCSV(await readFile(e.target.files[0])); compare(); };
+document.getElementById("f2").onchange = async e => { p2 = parseCSV(await readFile(e.target.files[0])); compare(); };
+function compare() {
+  if (!p1 || !p2) return;
+  const m2 = Object.fromEntries(p2.map(r => [r.ma_tin, r.nhan]));
+  const rows = p1.map(r => ({ stt:r.stt, ma_tin:r.ma_tin, a:r.nhan, b:m2[r.ma_tin] || "" }));
+  const match = rows.filter(r => r.a && r.a === r.b).length;
+  document.getElementById("agree").classList.remove("hidden");
+  document.getElementById("agreeNum").textContent = `${match}/${rows.length}`;
+  document.getElementById("agreePct").textContent = `(${(100 * match / rows.length).toFixed(1).replace(".", ",")}%)`;
+  rows.forEach(r => { final[r.ma_tin] ??= { chot: r.a === r.b ? r.a : "", note: "" }; });
+  const opts = sel => `<option value="">— chọn —</option>` + LABELS.map(([k]) => `<option ${k === sel ? "selected" : ""}>${k}</option>`).join("");
+  const t = document.getElementById("cmpTable");
+  t.innerHTML = `<tr><th>stt</th><th>ma_tin</th><th>Người 1</th><th>Người 2</th><th style="width:170px">Nhãn chốt</th><th>Ghi chú (lý do chốt, "nghi chép"…)</th></tr>` +
+    rows.map(r => `<tr class="${r.a === r.b ? "" : "diff"}"><td>${h(r.stt)}</td><td>${h(r.ma_tin)}</td><td>${h(r.a)}</td><td>${h(r.b)}</td>
+      <td><select data-id="${h(r.ma_tin)}">${opts(final[r.ma_tin].chot)}</select></td>
+      <td><input type="text" data-id="${h(r.ma_tin)}" value="${h(final[r.ma_tin].note)}"></td></tr>`).join("");
+  t.querySelectorAll("select").forEach(s => s.onchange = () => final[s.dataset.id].chot = s.value);
+  t.querySelectorAll("input").forEach(s => s.oninput = () => final[s.dataset.id].note = s.value);
+  const ks = LABELS.map(l => l[0]);
+  const cnt = (x, y) => rows.filter(r => r.a === x && r.b === y).length;
+  document.getElementById("confTable").innerHTML = `<tr><th></th>${ks.map(k => `<th>${k}</th>`).join("")}</tr>` +
+    ks.map(x => `<tr><th>${x}</th>${ks.map(y => { const n = cnt(x, y); return `<td style="${n && x !== y ? "color:var(--bad);font-weight:600" : ""}">${n || ""}</td>`; }).join("")}</tr>`).join("");
+  window._rows = rows;
+}
+document.getElementById("exportHand").onclick = () => {
+  const rows = window._rows, miss = rows.filter(r => !final[r.ma_tin].chot).length;
+  if (miss && !confirm(`Còn ${miss} tin chưa có nhãn chốt. Vẫn xuất?`)) return;
+  download("hand-labels.csv", toCSV(["stt","ma_tin","nhan_nguoi_1","nhan_nguoi_2","nhan_chot","ghi_chu"],
+    rows.map(r => ({ stt:r.stt, ma_tin:r.ma_tin, nhan_nguoi_1:r.a, nhan_nguoi_2:r.b, nhan_chot:final[r.ma_tin].chot, ghi_chu:final[r.ma_tin].note }))));
+};
+</script>
+</body>
+</html>

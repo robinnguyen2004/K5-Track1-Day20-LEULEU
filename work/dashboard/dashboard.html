@@ -122,11 +122,11 @@
 
       <div class="kpi-card">
         <div>
-          <div class="kpi-top"><span class="kpi-name">5. Dùng Trợ giảng AI (Tự viết)</span><span class="tag tag-output">Output</span></div>
-          <div class="kpi-val">29,9% <span style="font-size:15px;font-weight:600;color:#475569">(176/589)</span></div>
-          <div class="kpi-sub">Tự viết: 1.111 tin (67,9%) · Bấm nút: 525 tin (32,1%)</div>
+          <div class="kpi-top"><span class="kpi-name">5. Dùng Trợ giảng AI (có nội dung học)</span><span class="tag tag-output">Output</span></div>
+          <div class="kpi-val">26–30% <span style="font-size:15px;font-weight:600;color:#475569">(≈154–176/589)</span></div>
+          <div class="kpi-sub">Chỉ 18% tin là đào sâu/nêu ý riêng (mẫu 300 tin, Chặng 3)</div>
         </div>
-        <div class="kpi-meta"><strong>Định nghĩa:</strong> Người hoạt động có ≥1 tin tự viết (không tính câu app tự điền khi bấm nút; tính cả bấm nút là 34,8%). <strong>Mẫu số:</strong> 589 active.</div>
+        <div class="kpi-meta"><strong>Định nghĩa:</strong> Người hoạt động có ≥1 tin có nội dung học. <strong>Không tính là "dùng":</strong> tin bấm nút (<code>bam_nut</code>, bỏ chính xác bằng mẫu câu → 176), tin cộc lốc (<code>coc_loc</code>) và ngoài bài (<code>ngoai_bai</code>), hai loại này chỉ ước tính được từ mẫu nhãn → cận dưới ≈154. Tính cả bấm nút là 34,8% (205/589). <strong>Mẫu số:</strong> 589 active.</div>
       </div>
 
       <div class="kpi-card">
@@ -179,6 +179,100 @@
     
     </svg>
       <div class="chart-note"><strong>Phễu chuyển đổi thực tế:</strong> 113/314 người (36,0%) từng mở tab Sổ, nhưng chỉ 25 người (8,0%) viết ý chính (và 16 người sửa ≥2 lần). Ngày 27/11 bùng đỉnh 45 người mở / 9 người viết / 7 người sửa lại trùng đợt học bù cuối chặng.</div>
+    </div>
+
+
+    <div class="chart-card" style="margin-bottom: 16px;">
+      <h3>Trợ giảng AI: Người học nhắn AI chủ động tới đâu? <span class="tag tag-outcome" style="vertical-align:middle">Chặng 3 · gắn nhãn</span></h3>
+      <div class="chart-q">Câu hỏi: Tỷ lệ tin theo mức chủ động (bộ nhãn A, rút gọn ICAP), chia theo ngày học. Mẫu ngẫu nhiên 300 tin (seed 2026) từ 2.049 tin sạch, nhãn do Gemini Flash gắn (độ khớp với nhãn tay đo bằng Claude trên 30 tin: 83%, chưa đo trực tiếp Gemini).</div>
+      <svg viewBox="0 0 1080 276" class="w-full h-auto">
+<rect x="110" y="8" width="11" height="11" rx="2" fill="#cbd5e1"/><text x="126" y="17" font-size="11" fill="#334155">0 · Không về bài</text>
+<rect x="260" y="8" width="11" height="11" rx="2" fill="#fcd34d"/><text x="276" y="17" font-size="11" fill="#334155">1 · Bị động</text>
+<rect x="410" y="8" width="11" height="11" rx="2" fill="#93c5fd"/><text x="426" y="17" font-size="11" fill="#334155">2 · Chủ động</text>
+<rect x="560" y="8" width="11" height="11" rx="2" fill="#2563eb"/><text x="576" y="17" font-size="11" fill="#334155">3 · Đào sâu</text>
+<rect x="710" y="8" width="11" height="11" rx="2" fill="#1e3a8a"/><text x="726" y="17" font-size="11" fill="#334155">4 · Kiến tạo</text>
+<text x="102" y="50" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Toàn mẫu</text>
+<rect x="110.0" y="34" width="161.3" height="24" fill="#cbd5e1"/>
+<text x="190.7" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">18%</text>
+<rect x="271.3" y="34" width="316.8" height="24" fill="#fcd34d"/>
+<text x="429.7" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">36%</text>
+<rect x="588.1" y="34" width="243.5" height="24" fill="#93c5fd"/>
+<text x="709.9" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">28%</text>
+<rect x="831.6" y="34" width="93.9" height="24" fill="#2563eb"/>
+<text x="878.5" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">11%</text>
+<rect x="925.5" y="34" width="64.5" height="24" fill="#1e3a8a"/>
+<text x="957.7" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">7%</text>
+<text x="998" y="50" font-size="10.5" fill="#64748b">n = 300</text>
+<text x="102" y="84" text-anchor="end" font-size="11.5" font-weight="400" fill="#334155">Ngày 1</text>
+<rect x="110.0" y="68" width="150.9" height="24" fill="#cbd5e1"/>
+<text x="185.4" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">17%</text>
+<rect x="260.9" y="68" width="440.0" height="24" fill="#fcd34d"/>
+<text x="480.9" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">50%</text>
+<rect x="700.9" y="68" width="163.4" height="24" fill="#93c5fd"/>
+<text x="782.6" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">19%</text>
+<rect x="864.3" y="68" width="62.9" height="24" fill="#2563eb"/>
+<text x="895.7" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">7%</text>
+<rect x="927.1" y="68" width="62.9" height="24" fill="#1e3a8a"/>
+<text x="958.6" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">7%</text>
+<text x="998" y="84" font-size="10.5" fill="#64748b">n = 70</text>
+<text x="102" y="118" text-anchor="end" font-size="11.5" font-weight="400" fill="#334155">Ngày 2</text>
+<rect x="110.0" y="102" width="88.0" height="24" fill="#cbd5e1"/>
+<text x="154.0" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">10%</text>
+<rect x="198.0" y="102" width="220.0" height="24" fill="#fcd34d"/>
+<text x="308.0" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">25%</text>
+<rect x="418.0" y="102" width="440.0" height="24" fill="#93c5fd"/>
+<text x="638.0" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">50%</text>
+<rect x="858.0" y="102" width="132.0" height="24" fill="#2563eb"/>
+<text x="924.0" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">15%</text>
+<text x="998" y="118" font-size="10.5" fill="#64748b">n = 20</text>
+<text x="102" y="152" text-anchor="end" font-size="11.5" font-weight="400" fill="#334155">Ngày 3</text>
+<rect x="110.0" y="136" width="24.4" height="24" fill="#cbd5e1"/>
+<rect x="134.4" y="136" width="391.1" height="24" fill="#fcd34d"/>
+<text x="330.0" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">44%</text>
+<rect x="525.6" y="136" width="244.4" height="24" fill="#93c5fd"/>
+<text x="647.8" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">28%</text>
+<rect x="770.0" y="136" width="171.1" height="24" fill="#2563eb"/>
+<text x="855.6" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">19%</text>
+<rect x="941.1" y="136" width="48.9" height="24" fill="#1e3a8a"/>
+<text x="965.6" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">6%</text>
+<text x="998" y="152" font-size="10.5" fill="#64748b">n = 36</text>
+<text x="102" y="186" text-anchor="end" font-size="11.5" font-weight="400" fill="#334155">Ngày 4</text>
+<rect x="110.0" y="170" width="398.8" height="24" fill="#cbd5e1"/>
+<text x="309.4" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">45%</text>
+<rect x="508.8" y="170" width="165.0" height="24" fill="#fcd34d"/>
+<text x="591.2" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">19%</text>
+<rect x="673.8" y="170" width="206.2" height="24" fill="#93c5fd"/>
+<text x="776.9" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">23%</text>
+<rect x="880.0" y="170" width="68.8" height="24" fill="#2563eb"/>
+<text x="914.4" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">8%</text>
+<rect x="948.8" y="170" width="41.2" height="24" fill="#1e3a8a"/>
+<text x="969.4" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">5%</text>
+<text x="998" y="186" font-size="10.5" fill="#64748b">n = 64</text>
+<text x="102" y="220" text-anchor="end" font-size="11.5" font-weight="400" fill="#334155">Ngày 5–9</text>
+<rect x="110.0" y="204" width="108.6" height="24" fill="#cbd5e1"/>
+<text x="164.3" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">12%</text>
+<rect x="218.6" y="204" width="369.4" height="24" fill="#fcd34d"/>
+<text x="403.3" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">42%</text>
+<rect x="588.0" y="204" width="228.1" height="24" fill="#93c5fd"/>
+<text x="702.1" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">26%</text>
+<rect x="816.2" y="204" width="86.9" height="24" fill="#2563eb"/>
+<text x="859.6" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">10%</text>
+<rect x="903.1" y="204" width="86.9" height="24" fill="#1e3a8a"/>
+<text x="946.5" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">10%</text>
+<text x="998" y="220" font-size="10.5" fill="#64748b">n = 81</text>
+<text x="102" y="254" text-anchor="end" font-size="11.5" font-weight="400" fill="#334155">Ngày 10+</text>
+<rect x="110.0" y="238" width="30.3" height="24" fill="#cbd5e1"/>
+<rect x="140.3" y="238" width="182.1" height="24" fill="#fcd34d"/>
+<text x="231.4" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">21%</text>
+<rect x="322.4" y="238" width="424.8" height="24" fill="#93c5fd"/>
+<text x="534.8" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">48%</text>
+<rect x="747.2" y="238" width="121.4" height="24" fill="#2563eb"/>
+<text x="807.9" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">14%</text>
+<rect x="868.6" y="238" width="121.4" height="24" fill="#1e3a8a"/>
+<text x="929.3" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">14%</text>
+<text x="998" y="254" font-size="10.5" fill="#64748b">n = 29</text>
+</svg>
+      <div class="chart-note"><strong>Chỉ 18% tin là đào sâu hoặc nêu ý riêng</strong> (mức 3–4: 54/300), còn <strong>54%</strong> là bị động hoặc không về bài (bấm nút 31,7%, đáp ngắn 4,3%, cộc lốc 6,3%, ngoài bài 12,0%). <strong>Ngày 1</strong> bị động nhiều nhất (50%, chủ yếu bấm nút). <strong>Ngày 4</strong> (Prompt engineering &amp; tool calling) có 45% tin không về bài: 21 tin thử tiêm lệnh hoặc dò hệ thống, từ 15 người. Trùng với chủ đề bài, nên cần đọc lại xem đây là phá hay là thực hành. Về nhu cầu (bộ nhãn B): 49% tin là để <strong>hiểu khái niệm</strong>, 16% để làm bài tập.</div>
     </div>
 
     <div class="section-title"><span class="pill">Phần C</span> Phân nhóm người dùng (Cập nhật ở Chặng 4)</div>
