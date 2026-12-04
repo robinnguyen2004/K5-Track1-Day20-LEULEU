@@ -1,10 +1,10 @@
 # Nhóm
 
-| | Họ tên | GitHub |
-|---|---|---|
-| Người 1 |Nguyễn Công Hoàn |hoan11052004 |
-| Người 2 | Nguyễn Việt Hưng| |
-|Người 3|Nguyễn Quang Thành||
+| | Họ tên | MSSV | GitHub |
+|---|---|---|---|
+| Người 1 | Nguyễn Công Hoàn | 2A202603972 | hoan11052004 |
+| Người 2 | Nguyễn Việt Hưng | 2A202603411 | |
+| Người 3 | Nguyễn Quang Thành | 2A202604085 | quangthanhttbn1-bot |
 ## Ai làm phần nào
 
 | Phần | Người làm chính | Người soát |
